@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Bhabinkamtibmas — Demo</title>
+<style>
+:root{--navy:#10243a;--blue:#21496d;--green:#235941;--bg:#eef2f6;--ink:#172638}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:#294d6d;display:grid;place-items:center;font-size:22px}
+header h1{font-size:17px;margin:0}header small{color:#c2d3e2}
+main{max-width:760px;margin:20px auto;padding:0 14px}
+.panel{background:white;border-radius:18px;padding:18px;box-shadow:0 5px 20px #162c4010;margin-bottom:14px}
+h2{font-size:20px;margin:0 0 8px}p.sub{color:#637386;margin:0 0 16px;font-size:14px}
+button,.btn{border:0;border-radius:12px;padding:13px 15px;font-weight:650;font-size:15px;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+.primary{background:var(--blue);color:white}.green{background:var(--green);color:white}.light{background:#e8eef4;color:#18324b}.wide{width:100%}
+.village{width:100%;text-align:left;background:#f6f9fc;border:1px solid #d9e3ec;margin:8px 0;padding:16px}
+.village strong{display:block}.village span{font-size:12px;color:#65778a}
+.hidden{display:none!important}label{font-size:13px;font-weight:650;display:block;margin:12px 0 6px}
+input{width:100%;border:1px solid #ccd7e2;border-radius:10px;padding:12px;font:inherit}
+.preview{position:relative;background:#dce6ee;border-radius:12px;overflow:hidden;margin:14px 0;min-height:210px;display:grid;place-items:center}
+.preview img{width:100%;display:block;max-height:520px;object-fit:contain;background:#172638}
+.stamp{position:absolute;bottom:12px;left:12px;color:#fff;text-shadow:0 1px 5px #000b;font-weight:300;max-width:95%;font-family:"Arial Narrow",Arial,sans-serif}
+.stamprow{display:flex;align-items:center;gap:10px}.clock{font-size:clamp(38px,10vw,76px);line-height:1;letter-spacing:-2px}.stampmeta{border-left:4px solid #e6b82e;padding-left:10px;font-size:clamp(14px,4vw,24px);line-height:1.3}.address{font-size:clamp(15px,4vw,25px);line-height:1.25;margin-top:8px}
+textarea{width:100%;min-height:360px;border:1px solid #ccd7e2;border-radius:12px;padding:14px;font:14px/1.5 system-ui;white-space:pre-wrap}
+.note{font-size:12px;color:#65778a;margin-top:8px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+footer{text-align:center;color:#728196;font-size:12px;padding:20px}
+</style>
+
+<style id="wayang-home-style">
+#wayang-home {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  background: #090909;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  text-align: center;
+}
+#wayang-home img {
+  display: block;
+  width: min(82vw, 430px);
+  max-height: 68vh;
+  object-fit: contain;
+  margin: 0 auto 28px;
+  background: #fff;
+  border-radius: 8px;
+}
+#wayang-home button {
+  width: min(86vw, 420px);
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #155c42;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+}
+#wayang-home button:active { transform: scale(.98); }
+#wayang-home button:focus-visible { outline: 3px solid #f4c329; outline-offset: 4px; }
+</style>
+
+
+<style id="bhabin-activity-menu-style">
+#bhabin-activity-menu {
+  display: none;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28px 20px 36px;
+  background: linear-gradient(180deg,#101714 0%,#eaf0ed 100%);
+  color: #17231d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#bhabin-activity-menu .menu-head {
+  color: #fff;
+  text-align: center;
+  margin: 12px 0 28px;
+}
+#bhabin-activity-menu .menu-head h1 {
+  font-size: 27px;
+  margin: 0 0 8px;
+  letter-spacing: .5px;
+}
+#bhabin-activity-menu .menu-head p {
+  margin: 0;
+  font-size: 15px;
+  opacity: .85;
+}
+#bhabin-activity-menu .activity-list {
+  max-width: 540px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+#bhabin-activity-menu .activity-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 18px;
+  border: 1px solid #d9e3dd;
+  border-radius: 16px;
+  background: #fff;
+  color: #174d37;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: 0 5px 16px rgba(0,0,0,.10);
+  cursor: pointer;
+}
+#bhabin-activity-menu .activity-btn:active { transform: scale(.985); }
+#bhabin-activity-menu .activity-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e7f2eb;
+  font-size: 25px;
+}
+#bhabin-activity-menu .activity-arrow {
+  margin-left: auto;
+  font-size: 24px;
+  color: #87958d;
+}
+#bhabin-activity-menu .back-btn {
+  display: block;
+  margin: 24px auto 0;
+  max-width: 540px;
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #26362e;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#bhabin-activity-menu .activity-notice {
+  max-width: 540px;
+  margin: 18px auto 0;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+}
+</style>
+
+
+<style id="sambang-warga-desa-style">
+#sambang-warga-desa {
+  display: none;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28px 20px 36px;
+  background: linear-gradient(180deg,#101714 0%,#eaf0ed 100%);
+  color: #17231d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+#sambang-warga-desa .desa-head {
+  color: #fff;
+  text-align: center;
+  margin: 12px 0 28px;
+}
+#sambang-warga-desa .desa-head h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+#sambang-warga-desa .desa-head p {
+  font-size: 15px;
+  margin: 0;
+  opacity: .85;
+}
+#sambang-warga-desa .desa-list {
+  max-width: 540px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+#sambang-warga-desa .desa-btn {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 21px 18px;
+  border: 1px solid #d9e3dd;
+  border-radius: 16px;
+  background: #fff;
+  color: #174d37;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: 0 5px 16px rgba(0,0,0,.10);
+  cursor: pointer;
+}
+#sambang-warga-desa .desa-btn:active { transform: scale(.985); }
+#sambang-warga-desa .desa-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #e7f2eb;
+  font-size: 25px;
+}
+#sambang-warga-desa .desa-arrow {
+  margin-left: auto;
+  color: #87958d;
+  font-size: 24px;
+}
+#sambang-warga-desa .desa-back {
+  display: block;
+  margin: 24px auto 0;
+  max-width: 540px;
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: #26362e;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+</style>
+
+
+<style id="sambang-warga-form-style">
+#sambang-warga-form {
+  display:none; min-height:100vh; box-sizing:border-box;
+  padding:24px 18px 36px; background:#edf2ef;
+  color:#18251e; font-family:Arial,Helvetica,sans-serif;
+}
+#sambang-warga-form .form-head {
+  max-width:620px; margin:0 auto 22px; padding:22px 20px;
+  border-radius:18px; color:#fff; text-align:center;
+  background:linear-gradient(135deg,#123e2d,#23714d);
+  box-shadow:0 7px 20px rgba(0,0,0,.12);
+}
+#sambang-warga-form .form-head h1 {margin:0 0 7px;font-size:24px;}
+#sambang-warga-form .form-head p {margin:0;font-size:15px;opacity:.9;}
+#sambang-warga-form .form-card {
+  max-width:620px; margin:0 auto; padding:22px 18px;
+  background:#fff; border-radius:18px;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+#sambang-warga-form .field {margin-bottom:18px;}
+#sambang-warga-form label {
+  display:block; font-size:16px; font-weight:700; margin-bottom:9px;
+}
+#sambang-warga-form input, #sambang-warga-form select {
+  width:100%; box-sizing:border-box; padding:15px 14px;
+  border:1px solid #cbd7d0; border-radius:12px;
+  font-size:18px; color:#1b2921; background:#fbfdfc;
+}
+#sambang-warga-form .village-lock {
+  background:#eaf3ed !important; color:#22543a !important;
+  font-weight:700; cursor:not-allowed;
+}
+#sambang-warga-form .upload-box {
+  border:2px dashed #b8c9be; border-radius:14px; padding:18px;
+  text-align:center; background:#f8fbf9;
+}
+#sambang-warga-form input[type=file] {
+  border:0; padding:8px; background:transparent; font-size:15px;
+}
+#sambang-warga-form .photo-preview {
+  display:none; position:relative; overflow:hidden;
+  margin-top:14px; border-radius:12px; background:#222;
+}
+#sambang-warga-form .photo-preview img {
+  display:block; width:100%; height:auto;
+}
+#sambang-warga-form .timemark-overlay {
+  position:absolute; inset:0; color:#fff; font-family:Arial,sans-serif;
+  pointer-events:none; text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+#sambang-warga-form .timemark-brand {
+  position:absolute; top:2%; right:2%; text-align:right;
+}
+#sambang-warga-form .timemark-brand div {
+  font-size:clamp(13px,3vw,26px); font-weight:bold;
+}
+#sambang-warga-form .timemark-brand span {color:#ffbf24;}
+#sambang-warga-form .timemark-brand small {font-size:clamp(8px,1.5vw,14px);}
+#sambang-warga-form .timemark-info {
+  position:absolute; left:2%; bottom:2.5%; width:80%;
+  display:flex; flex-direction:column; gap:7px;
+}
+#sambang-warga-form .timemark-clock {
+  align-self:flex-start; background:rgba(255,255,255,.94);
+  color:#064b9d; border-radius:6px; padding:3px 9px;
+  font-size:clamp(23px,5vw,45px); line-height:1.1;
+  font-weight:bold; text-shadow:none;
+}
+#sambang-warga-form .timemark-address {
+  border-left:3px solid #f4c32a; padding-left:8px;
+}
+#sambang-warga-form .timemark-date {
+  font-size:clamp(13px,2.7vw,24px); font-weight:bold; margin-bottom:4px;
+}
+#sambang-warga-form .timemark-location {
+  font-size:clamp(12px,2.5vw,22px); line-height:1.22;
+}
+#sambang-warga-form .timemark-footer {
+  font-size:clamp(9px,1.9vw,17px); display:flex; align-items:center; gap:5px;
+}
+#sambang-warga-form .save-photo-btn, #sambang-warga-form .form-back {
+  width:100%; box-sizing:border-box; padding:16px; border:0;
+  border-radius:12px; font-size:17px; font-weight:bold; cursor:pointer;
+}
+#sambang-warga-form .save-photo-btn {background:#1c6044;color:#fff;margin-top:16px;}
+#sambang-warga-form .form-back {background:#26362e;color:#fff;margin-top:12px;}
+#sambang-warga-form .form-hint {font-size:13px;color:#68776e;margin-top:12px;line-height:1.4;}
+#sambang-warga-form .report-output {
+  display:none; white-space:pre-wrap; margin-top:18px; padding:16px;
+  border-radius:12px; background:#f1f5f2; border:1px solid #d5e1d9;
+  font-size:14px; line-height:1.5;
+}
+#sambang-warga-form .copy-report {
+  display:none; width:100%; margin-top:10px; padding:14px;
+  border:0; border-radius:12px; background:#315d87;color:white;
+  font-size:16px;font-weight:bold;cursor:pointer;
+}
+</style>
+
+
+<style id="photo-ready-action-style">
+#sambang-warga-form .photo-action-buttons {
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;
+}
+#sambang-warga-form .photo-ready-btn {
+  width:100%; box-sizing:border-box; padding:16px 10px; border:0;
+  border-radius:12px; background:#315d87; color:#fff;
+  font-size:16px; font-weight:bold; cursor:pointer;
+}
+#sambang-warga-form .save-photo-btn { margin-top:0 !important; }
+@media(max-width:420px){
+  #sambang-warga-form .photo-action-buttons {grid-template-columns:1fr;}
+}
+</style>
+
+
+<style id="compact-form-review-style">
+#sambang-warga-form {max-width:620px;margin:12px auto;padding:18px 16px!important;box-sizing:border-box}
+#sambang-warga-form h2,#sambang-warga-form h3 {font-size:20px!important;line-height:1.25;margin:14px 0 8px!important}
+#sambang-warga-form label {font-size:15px!important;font-weight:600;display:block;margin:12px 0 6px!important}
+#sambang-warga-form input:not([type=file]),#sambang-warga-form select,#sambang-warga-form textarea {
+  width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px!important;
+  font-size:16px!important;border-radius:10px!important
+}
+#sambang-warga-form .upload-box,#sambang-warga-form [class*=upload] {
+  padding:14px!important;border-radius:12px!important
+}
+#sambang-warga-form button {min-height:46px!important;padding:11px 12px!important;font-size:16px!important;border-radius:11px!important}
+#sambang-warga-form .photo-action-buttons {gap:10px!important;margin-top:12px!important}
+#sambang-warga-form .photo-preview,#sambang-warga-form canvas,#sambang-warga-form img.preview {
+  width:100%;height:auto;max-height:65vh;object-fit:contain;border-radius:10px
+}
+#photo-review-modal {position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:99999;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+#photo-review-modal .review-panel {width:min(100%,700px);max-height:92vh;background:#fff;border-radius:14px;padding:14px;overflow:auto;box-sizing:border-box}
+#photo-review-modal img {display:block;width:100%;height:auto;max-height:72vh;object-fit:contain}
+#photo-review-modal button {width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#315d87;color:#fff;font-weight:bold;font-size:16px}
+</style>
+
+
+<style id="compact-form-preview-fix">
+#sambang-warga-form {max-width:680px;margin:12px auto;padding:18px 16px !important;box-sizing:border-box;}
+#sambang-warga-form h2,#sambang-warga-form h3 {font-size:20px !important;line-height:1.3;margin:12px 0 8px !important;}
+#sambang-warga-form label {font-size:16px !important;line-height:1.35;margin:10px 0 6px !important;display:block;}
+#sambang-warga-form input,#sambang-warga-form select {font-size:16px !important;min-height:48px !important;padding:10px 12px !important;border-radius:12px !important;box-sizing:border-box;width:100%;}
+#sambang-warga-form .upload-area,#sambang-warga-form .photo-upload-box {padding:16px 12px !important;min-height:100px !important;}
+#sambang-warga-form button {font-size:16px !important;padding:13px 12px !important;border-radius:12px !important;}
+#sambang-photo-preview-wrap {margin:12px 0;display:none;}
+#sambang-photo-preview-wrap .preview-title {font-size:15px;font-weight:600;margin:0 0 8px;}
+#sambang-photo-preview-wrap img {width:100%;max-height:420px;object-fit:contain;border-radius:12px;display:block;background:#eef1f1;}
+#sambang-photo-preview-wrap .preview-review-btn {margin-top:8px;background:#4c6479;color:#fff;border:0;width:100%;}
+#sambang-review-screen {display:none;position:fixed;inset:0;z-index:99999;background:#111e;overflow:auto;padding:16px;box-sizing:border-box;}
+#sambang-review-screen .review-card {max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:14px;}
+#sambang-review-screen img {width:100%;height:auto;display:block;border-radius:10px;}
+#sambang-review-screen button {width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#315d87;color:white;font-weight:bold;}
+@media(max-width:480px){#sambang-warga-form{padding:14px 12px!important;}#sambang-warga-form h2,#sambang-warga-form h3{font-size:18px!important;}}
+</style>
+
+</head>
+<body>
+
+<div id="wayang-home">
+  <img src="wayang-logo.png" alt="Logo wayang hitam putih">
+  <button type="button" id="btn-bhabinkamtibmas">BHABINKAMTIBMAS</button>
+</div>
+
+
+<section id="bhabin-activity-menu">
+  <div class="menu-head">
+    <h1>BHABINKAMTIBMAS</h1>
+    <p>Pilih jenis kegiatan</p>
+  </div>
+  <div class="activity-list">
+    <button class="activity-btn" type="button" data-activity="Sambang Warga">
+      <span class="activity-icon">🏘️</span><span>Sambang Warga</span><span class="activity-arrow">›</span>
+    </button>
+    <button class="activity-btn" type="button" data-activity="Sambang Subuh">
+      <span class="activity-icon">🌄</span><span>Sambang Subuh</span><span class="activity-arrow">›</span>
+    </button>
+    <button class="activity-btn" type="button" data-activity="Sambang Jumat">
+      <span class="activity-icon">🕌</span><span>Sambang Jumat</span><span class="activity-arrow">›</span>
+    </button>
+    <button class="activity-btn" type="button" data-activity="Rembuk Pekon">
+      <span class="activity-icon">🤝</span><span>Rembuk Pekon</span><span class="activity-arrow">›</span>
+    </button>
+  </div>
+  <button class="back-btn" type="button" id="activity-menu-back">← Kembali ke halaman awal</button>
+  <div class="activity-notice">Pilih menu kegiatan untuk melanjutkan.</div>
+</section>
+
+<div id="existing-app" style="display:none;">
+<header><div class="logo">🛡️</div><div><h1>BHABINKAMTIBMAS</h1><small>Laporan & Dokumentasi Digital</small></div></header>
+<main>
+<section id="home" class="panel">
+<h2>Menu Utama</h2><p class="sub">Pilih fitur yang ingin digunakan</p>
+<button class="primary wide" onclick="show('village')">📷 EDIT FOTO <span>›</span></button>
+<div style="height:10px"></div><button class="green wide" onclick="show('archive')">📄 LAPORAN <span>›</span></button>
+</section>
+<section id="village" class="panel hidden">
+<button class="light" onclick="show('home')">← Kembali</button><h2 style="margin-top:14px">Pilih Desa</h2>
+<button class="village" onclick="choose('Umbul Limus')">📍 <strong>Desa Umbul Limus</strong><span>Template timestamp 1</span></button>
+<button class="village" onclick="choose('Pekon Ampai')">📍 <strong>Desa Pekon Ampai</strong><span>Template timestamp 2</span></button>
+</section>
+<section id="edit" class="panel hidden">
+<button class="light" onclick="show('village')">← Kembali</button><h2 style="margin-top:14px">Edit Foto</h2><p class="sub" id="selectedVillage"></p>
+<label for="file">Pilih foto dari galeri/perangkat</label><input id="file" type="file" accept="image/*">
+<label>Tanggal timestamp (DD/MM/YYYY)</label><input id="date" value="15/12/2026" placeholder="DD/MM/YYYY">
+<label>Jam timestamp (HH:MM)</label><input id="time" value="04:10" placeholder="HH:MM">
+<label>Nama warga (opsional)</label><input id="person" placeholder="Nama warga yang disambangi">
+<div class="preview" id="preview"><div style="padding:20px;text-align:center;color:#617386">Pilih foto untuk melihat preview timestamp</div></div>
+<button class="green wide" onclick="savePhoto()">💾 SIMPAN FOTO</button>
+<p class="note">Tanggal dan jam dapat diatur. Lokasi mengikuti desa yang dipilih dan tidak mengambil GPS.</p>
+</section>
+<section id="report" class="panel hidden">
+<h2>Laporan siap salin</h2><p class="sub">Narasi otomatis berdasarkan desa, tanggal, dan jam timestamp.</p>
+<textarea id="reportText" readonly></textarea>
+<div class="row" style="margin-top:10px"><button class="primary" onclick="copyReport()">📋 SALIN LAPORAN</button><button class="light" onclick="show('home')">Menu Utama</button></div>
+<p class="note" id="status"></p>
+</section>
+<section id="archive" class="panel hidden">
+<button class="light" onclick="show('home')">← Kembali</button><h2 style="margin-top:14px">Arsip Laporan</h2><p class="sub" id="archiveMsg">Laporan yang dibuat pada sesi demo akan ditampilkan di sini.</p><button class="primary wide" onclick="show('report')">Buka laporan terakhir</button>
+</section>
+</main>
+<footer>Prototype demo HTML • Simpan foto melalui browser/perangkat</footer>
+<script>
+let village='Umbul Limus', image=null, lastReport='';
+const addresses={
+'Umbul Limus':'Jalan Dirt Road, Umbul Limus, Kecamatan Punduh Pidada, Kabupaten Pesawaran, Lampung 35453',
+'Pekon Ampai':'Pekon Ampai, Kecamatan Punduh Pidada, Kabupaten Pesawaran, Lampung 35453'
+};
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function choose(v){village=v;document.getElementById('selectedVillage').textContent='Desa: '+v;show('edit');renderPreview()}
+document.getElementById('file').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{image=new Image();image.onload=renderPreview;image.src=r.result};r.readAsDataURL(f)
+});
+['date','time'].forEach(id=>document.getElementById(id).addEventListener('input',renderPreview));
+function dayName(){let p=document.getElementById('date').value.split('/');if(p.length!==3)return 'Senin';let d=new Date(+p[2],+p[1]-1,+p[0]);return isNaN(d)?'Senin':['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]}
+function renderPreview(){
+ const box=document.getElementById('preview');box.innerHTML='';
+ if(image){let im=document.createElement('img');im.src=image.src;box.appendChild(im)}
+ else {box.style.minHeight='210px';box.style.background='#dce6ee'}
+ let stamp=document.createElement('div');stamp.className='stamp';
+ stamp.innerHTML='<div class="timemark-brand"><div><span>Time</span>mark</div><small>Foto 100% akurat</small></div><div class="timemark-verified">© Timemark Verified</div><div class="timemark-info"><div class="timemark-clock"><span>'+escapeHtml(document.getElementById('time').value)+'</span></div><div class="timemark-address"><div class="timemark-date">'+dayName()+', '+escapeHtml(document.getElementById('date').value)+'</div><div class="timemark-location">'+escapeHtml(addresses[village])+'</div></div><div class="timemark-footer">♧ Timemark menjamin keaslian waktu</div></div>';
+ box.appendChild(stamp);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeReport(){
+ let date=document.getElementById('date').value, person=document.getElementById('person').value.trim()||'....';
+ let desa=village==='Umbul Limus'?'Desa Umbul Limus':'Desa Pekon Ampai';
+ let kec=village==='Umbul Limus'?'Punduh Pidada':'Marga Punduh';
+ return `*Assalamu'alaikum Wr. Wb.*\n\nMohon izin Komandan melaporkan kegiatan.\n\n*Briptu Agus Sub'ardi.*\n(Bhabinkamtibmas)\nPolsek Padang Cermin\nPolres Pesawaran\nPolda Lampung\n\n*Waktu dan Tempat :*\nHari : ${dayName()}\nTanggal : ${date}\nTempat : ${desa} Kec. ${kec} Kab. Pesawaran.\n\n*Kegiatan :*\nMelaksanakan kegiatan patroli dan sambang ke warga desa binaan Sdr. ${person} dalam rangka bersilaturahmi serta menyampaikan pesan kamtibmas agar bersama-sama menjaga keamanan dan ketertiban lingkungan.\n\nDemikian Komandan kegiatan untuk dilaporkan.\n\nDokumentasi Terlampir.\n\n*Wassalamu'alaikum Wr. Wb.*`;
+}
+function savePhoto(){
+ if(!image){alert('Silakan pilih foto terlebih dahulu.');return}
+ const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+ const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+ let scale=canvas.width/900;scale=Math.max(.6,Math.min(scale,2));
+ const pad=24*scale, bottom=canvas.height-pad;
+ ctx.textBaseline='top';ctx.shadowColor='#0008';ctx.shadowBlur=3*scale;
+ // Timemark brand at top-right
+ ctx.textAlign='right';ctx.font=`bold ${Math.round(30*scale)}px Arial`;
+ ctx.fillStyle='#ffbf24';ctx.fillText('Time',canvas.width-pad-76*scale,pad);
+ ctx.fillStyle='white';ctx.fillText('mark',canvas.width-pad,pad);
+ ctx.font=`${Math.round(17*scale)}px Arial`;ctx.fillStyle='white';ctx.fillText('Foto 100% akurat',canvas.width-pad,pad+35*scale);
+ // compact information block at lower-left, matching Timemark-style reference
+ ctx.textAlign='left';
+ const timeY=bottom-205*scale;
+ ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.94)';
+ const timeFont=Math.round(54*scale);ctx.font=`bold ${timeFont}px Arial`;
+ const timeText=document.getElementById('time').value;
+ const tw=ctx.measureText(timeText).width;
+ const boxW=tw+26*scale,boxH=62*scale;
+ ctx.beginPath();ctx.roundRect(pad,timeY,boxW,boxH,7*scale);ctx.fill();
+ ctx.fillStyle='#064b9d';ctx.fillText(timeText,pad+13*scale,timeY+5*scale);
+ // Yellow vertical accent and date/location text
+ const infoX=pad, infoY=timeY+boxH+14*scale;
+ ctx.fillStyle='#f4c32a';ctx.fillRect(infoX,infoY,4*scale,125*scale);
+ ctx.shadowColor='#0009';ctx.shadowBlur=3*scale;ctx.fillStyle='white';
+ ctx.font=`bold ${Math.round(27*scale)}px Arial`;
+ const dateText=dayName()+', '+document.getElementById('date').value;
+ ctx.fillText(dateText,infoX+15*scale,infoY+3*scale);
+ ctx.font=`${Math.round(24*scale)}px Arial`;
+ const address=addresses[village], maxW=canvas.width*.68;
+ let words=address.split(' '),line='',lines=[];
+ words.forEach(w=>{let test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test});if(line)lines.push(line);
+ lines.slice(0,3).forEach((l,i)=>ctx.fillText(l,infoX+15*scale,infoY+39*scale+i*29*scale));
+ ctx.font=`${Math.round(18*scale)}px Arial`;ctx.fillText('♧ Timemark menjamin keaslian waktu',infoX,infoY+135*scale);
+ ctx.shadowBlur=0;ctx.textAlign='start';
+ const a=document.createElement('a');a.download='Dokumentasi_'+village.replaceAll(' ','_')+'_'+document.getElementById('date').value.replaceAll('/','-')+'.jpg';a.href=canvas.toDataURL('image/jpeg',.94);a.click();
+ lastReport=makeReport();document.getElementById('reportText').value=lastReport;document.getElementById('archiveMsg').textContent='Laporan terakhir: '+village+' • '+document.getElementById('date').value;show('report');document.getElementById('status').textContent='Foto diunduh ke perangkat. Pada browser, mungkin perlu konfirmasi lokasi penyimpanan.';
+}
+async function copyReport(){try{await navigator.clipboard.writeText(lastReport);document.getElementById('status').textContent='Laporan berhasil disalin.'}catch(e){let t=document.getElementById('reportText');t.select();document.execCommand('copy');document.getElementById('status').textContent='Laporan disalin (atau pilih teks lalu salin).'}}
+</script>
+
+</div>
+<script>
+(function(){
+  const home = document.getElementById('wayang-home');
+  const app = document.getElementById('existing-app');
+  const btn = document.getElementById('btn-bhabinkamtibmas');
+  if(btn && home && app){
+    btn.addEventListener('click', function(){
+      home.style.display = 'none';
+      app.style.display = 'block';
+      window.scrollTo(0,0);
+    });
+  }
+})();
+</script>
+
+<script id="bhabin-activity-menu-script">
+(function(){
+  const home = document.getElementById('wayang-home');
+  const app = document.getElementById('existing-app');
+  const activityMenu = document.getElementById('bhabin-activity-menu');
+  const bhabinBtn = document.getElementById('btn-bhabinkamtibmas');
+  const backBtn = document.getElementById('activity-menu-back');
+
+  if (bhabinBtn && home && app && activityMenu) {
+    bhabinBtn.addEventListener('click', function(){
+      home.style.display = 'none';
+      app.style.display = 'none';
+      activityMenu.style.display = 'block';
+      window.scrollTo(0,0);
+    });
+  }
+  if (backBtn && home && activityMenu) {
+    backBtn.addEventListener('click', function(){
+      activityMenu.style.display = 'none';
+      home.style.display = 'flex';
+      window.scrollTo(0,0);
+    });
+  }
+  
+})();
+</script>
+
+
+<section id="sambang-warga-desa">
+  <div class="desa-head">
+    <h1>SAMBANG WARGA</h1>
+    <p>Pilih desa binaan</p>
+  </div>
+  <div class="desa-list">
+    <button class="desa-btn" type="button" data-desa="Umbul Limus">
+      <span class="desa-icon">🏘️</span>
+      <span>Desa Umbul Limus</span>
+      <span class="desa-arrow">›</span>
+    </button>
+    <button class="desa-btn" type="button" data-desa="Pekon Ampai">
+      <span class="desa-icon">🏡</span>
+      <span>Desa Pekon Ampai</span>
+      <span class="desa-arrow">›</span>
+    </button>
+  </div>
+  <button class="desa-back" type="button" id="sambang-desa-back">← Kembali ke menu kegiatan</button>
+</section>
+
+
+<script id="sambang-warga-desa-script">
+(function(){
+  const activityMenu = document.getElementById('bhabin-activity-menu');
+  const desaMenu = document.getElementById('sambang-warga-desa');
+  const back = document.getElementById('sambang-desa-back');
+
+  function showDesaMenu(){
+    if(activityMenu) activityMenu.style.display = 'none';
+    if(desaMenu) desaMenu.style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  function showActivityMenu(){
+    if(desaMenu) desaMenu.style.display = 'none';
+    if(activityMenu) activityMenu.style.display = 'block';
+    window.scrollTo(0,0);
+  }
+
+  document.querySelectorAll('[data-activity="Sambang Warga"]').forEach(function(btn){
+    btn.addEventListener('click', showDesaMenu);
+  });
+
+  if(back) back.addEventListener('click', showActivityMenu);
+
+  if(desaMenu){
+    desaMenu.querySelectorAll('[data-desa]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        const desa = btn.getAttribute('data-desa');
+        alert('Desa ' + desa + ' dipilih. Halaman berikutnya akan kita buat setelah ini.');
+      });
+    });
+  }
+})();
+</script>
+
+
+<section id="sambang-warga-form">
+  <div class="form-head">
+    <h1>SAMBANG WARGA</h1>
+    <p id="selected-village-title">Desa Umbul Limus</p>
+  </div>
+  <div class="form-card">
+    <div class="field">
+      <label for="sambang-date">1. Edit Tanggal Timestamp</label>
+      <input id="sambang-date" type="date" value="2026-12-23">
+    </div>
+    <div class="field">
+      <label for="sambang-time">2. Edit Waktu Timestamp (Format 24 Jam)</label>
+      <input id="sambang-time" type="time" value="02:23" step="60">
+    </div>
+    <div class="field">
+      <label for="sambang-resident">3. Warga yang Disambangi</label>
+      <input id="sambang-resident" type="text" placeholder="Masukkan nama warga">
+    </div>
+    <div class="field">
+      <label>4. Upload Foto dari Galeri</label>
+      <div class="upload-box">
+        <p>Pilih foto dokumentasi dari galeri HP</p>
+        <input id="sambang-photo" type="file" accept="image/*">
+      </div>
+      <div class="photo-preview" id="sambang-preview">
+        <img id="sambang-preview-img" alt="Preview foto bertimestamp">
+        <div class="timemark-overlay">
+          <div class="timemark-brand"><div><span>Time</span>mark</div><small>Foto 100% akurat</small></div>
+          <div class="timemark-info">
+            <div class="timemark-clock" id="stamp-time">02:23</div>
+            <div class="timemark-address">
+              <div class="timemark-date" id="stamp-date">Rabu, 23 Desember 2026</div>
+              <div class="timemark-location" id="stamp-location">Desa Umbul Limus, Kecamatan Punduh Pidada, Kabupaten Pesawaran, Lampung 35453</div>
+            </div>
+            <div class="timemark-footer">♧ Timemark menjamin keaslian waktu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="photo-action-buttons" id="photo-action-buttons"><button class="photo-ready-btn" id="sambang-photo-ready" type="button">✅ FOTO SIAP</button><button class="save-photo-btn" id="sambang-save-photo" type="button">💾 SIMPAN FOTO</button></div>
+    <div class="form-hint">Tanggal dan waktu mengikuti input yang dipilih. Desa dan alamat otomatis menyesuaikan pilihan desa sebelumnya, tidak menggunakan GPS.</div>
+    <div class="report-output" id="sambang-report"></div>
+    <button class="copy-report" id="sambang-copy-report" type="button">📋 SALIN LAPORAN</button>
+    <button class="form-back" id="sambang-form-back" type="button">← Kembali ke pilihan desa</button>
+  </div>
+</section>
+
+
+<script id="sambang-warga-form-script">
+(function(){
+  const villageMenu = document.getElementById('sambang-warga-desa');
+  const formPage = document.getElementById('sambang-warga-form');
+  const dateInput = document.getElementById('sambang-date');
+  const timeInput = document.getElementById('sambang-time');
+  const residentInput = document.getElementById('sambang-resident');
+  const photoInput = document.getElementById('sambang-photo');
+  const preview = document.getElementById('sambang-preview');
+  const previewImg = document.getElementById('sambang-preview-img');
+  const saveBtn = document.getElementById('sambang-save-photo');
+  const reportBox = document.getElementById('sambang-report');
+  const copyBtn = document.getElementById('sambang-copy-report');
+  const backBtn = document.getElementById('sambang-form-back');
+  let currentVillage = 'Umbul Limus';
+  let currentImage = null;
+  let renderedPhotoUrl = null;
+
+  const villageData = {
+    'Umbul Limus': {
+      location: 'Jalan Dirt Road, Umbul Limus, Kecamatan Punduh Pidada, Kabupaten Pesawaran, Lampung 35453',
+      reportPlace: 'Desa Umbul Limus, Kec. Punduh Pidada, Kab. Pesawaran'
+    },
+    'Pekon Ampai': {
+      location: 'Pekon Ampai, Kecamatan Punduh Pidada, Kabupaten Pesawaran, Lampung 35453',
+      reportPlace: 'Desa Pekon Ampai, Kec. Marga Punduh, Kab. Pesawaran'
+    }
+  };
+  const dayNames = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+  function getDateParts(){
+    const value = dateInput.value || '2026-12-23';
+    const parts = value.split('-').map(Number);
+    const d = new Date(parts[0], parts[1]-1, parts[2]);
+    return {d, day:dayNames[d.getDay()], dateText:d.getDate()+' '+monthNames[d.getMonth()]+' '+d.getFullYear()};
+  }
+  function updateStamp(){
+    const parts = getDateParts();
+    document.getElementById('stamp-time').textContent = timeInput.value || '00:00';
+    document.getElementById('stamp-date').textContent = parts.day+', '+parts.dateText;
+    document.getElementById('stamp-location').textContent = villageData[currentVillage].location;
+  }
+  function openForm(village){
+    currentVillage = village || 'Umbul Limus';
+    document.getElementById('selected-village-title').textContent = 'Desa '+currentVillage;
+    if(villageMenu) villageMenu.style.display='none';
+    if(formPage) formPage.style.display='block';
+    updateStamp();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-desa]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openForm(btn.getAttribute('data-desa')); });
+  });
+  [dateInput,timeInput].forEach(function(input){ input.addEventListener('input',updateStamp); });
+
+  photoInput.addEventListener('change',function(){
+    const file = photoInput.files && photoInput.files[0];
+    if(!file) return;
+    currentImage = file;
+    const url = URL.createObjectURL(file);
+    previewImg.onload = function(){ preview.style.display='block'; updateStamp(); };
+    previewImg.src = url;
+    reportBox.style.display='none';
+    copyBtn.style.display='none';
+  });
+
+  function wrapText(ctx, text, maxWidth){
+    const words = text.split(' ');
+    const lines = [];
+    let line = '';
+    words.forEach(function(word){
+      const test = line ? line+' '+word : word;
+      if(ctx.measureText(test).width > maxWidth && line){
+        lines.push(line); line=word;
+      } else line=test;
+    });
+    if(line) lines.push(line);
+    return lines;
+  }
+
+  saveBtn.addEventListener('click',function(){
+    if(!currentImage){ alert('Pilih foto dari galeri terlebih dahulu.'); return; }
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,0,0);
+      const w=canvas.width, h=canvas.height, scale=w/1536;
+      const margin=22*scale;
+      ctx.textBaseline='top';
+      ctx.shadowColor='rgba(0,0,0,.65)'; ctx.shadowBlur=3*scale; ctx.shadowOffsetY=1*scale;
+      // Top-right brand, similar to Timemark sample
+      ctx.textAlign='right';
+      ctx.font='bold '+Math.round(34*scale)+'px Arial';
+      ctx.fillStyle='#ffbf24'; ctx.fillText('Time',w-margin-92*scale,h*0.02);
+      ctx.fillStyle='#ffffff'; ctx.fillText('mark',w-margin,h*0.02);
+      ctx.font=Math.round(18*scale)+'px Arial'; ctx.fillStyle='#fff';
+      ctx.fillText('Foto 100% akurat',w-margin,h*0.02+40*scale);
+      ctx.textAlign='left';
+      const infoW=Math.min(w*.78, w-margin*2);
+      const baseY=h-margin;
+      const clockFont=Math.round(Math.min(64*scale,w*.055));
+      ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+      ctx.font='bold '+clockFont+'px Arial';
+      const clockText=timeInput.value||'00:00';
+      const clockWidth=ctx.measureText(clockText).width+22*scale;
+      const clockHeight=clockFont*1.25;
+      const clockX=margin, clockY=baseY-clockHeight-110*scale;
+      ctx.fillStyle='rgba(255,255,255,.94)';
+      roundRect(ctx,clockX,clockY,clockWidth,clockHeight,8*scale); ctx.fill();
+      ctx.fillStyle='#064b9d'; ctx.fillText(clockText,clockX+11*scale,clockY+4*scale);
+      const parts=getDateParts();
+      const addressY=clockY+clockHeight+18*scale;
+      const dateFont=Math.round(30*scale), locFont=Math.round(27*scale);
+      ctx.fillStyle='#f4c32a'; ctx.fillRect(margin,addressY,5*scale,140*scale);
+      ctx.fillStyle='#fff'; ctx.font='bold '+dateFont+'px Arial';
+      ctx.fillText(parts.day+', '+parts.dateText,margin+18*scale,addressY+2*scale);
+      ctx.font=locFont+'px Arial';
+      const lines=wrapText(ctx,villageData[currentVillage].location,infoW-25*scale);
+      lines.slice(0,3).forEach(function(line,i){ctx.fillText(line,margin+18*scale,addressY+dateFont+12*scale+i*(locFont*1.25));});
+      ctx.font=Math.round(20*scale)+'px Arial';
+      ctx.fillText('♧ Timemark menjamin keaslian waktu',margin,addressY+dateFont+12*scale+Math.min(lines.length,3)*locFont*1.25+12*scale);
+      const blobData=canvas.toDataURL('image/jpeg',.94);
+      renderedPhotoUrl=blobData;
+      const a=document.createElement('a');
+      a.href=blobData; a.download='SambangWarga_'+currentVillage.replace(/\s+/g,'_')+'_'+dateInput.value+'_'+clockText.replace(':','-')+'.jpg';
+      a.click();
+
+      const report='*Assalamu\\'alaikum Wr. Wb.*\\n\\nMohon izin Komandan melaporkan kegiatan.\\n\\n*Briptu Agus Sub\\'ardi.*\\n(Bhabinkamtibmas)\\nPolsek Padang Cermin\\nPolres Pesawaran\\nPolda Lampung\\n\\n*Waktu dan Tempat :*\\nHari : '+parts.day+'\\nTanggal : '+parts.dateText+'\\nWaktu : '+clockText+' WIB\\nTempat : '+villageData[currentVillage].reportPlace+'\\n\\n*Kegiatan :*\\nMelaksanakan kegiatan patroli dan sambang ke warga desa binaan Sdr. '+(residentInput.value.trim()||'[Nama Warga]')+' dalam rangka bersilaturahmi serta menyampaikan pesan kamtibmas agar bersama-sama menjaga keamanan dan ketertiban lingkungan.\\n\\nDemikian Komandan kegiatan untuk dilaporkan.\\n\\nDokumentasi Terlampir.\\n\\n*Wassalamu\\'alaikum Wr. Wb.*';
+      reportBox.textContent=report; reportBox.style.display='block'; copyBtn.style.display='block';
+      alert('Foto bertimestamp diproses. Jika browser meminta izin download, pilih Simpan.');
+    };
+    img.src=URL.createObjectURL(currentImage);
+  });
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  copyBtn.addEventListener('click',async function(){
+    try{ await navigator.clipboard.writeText(reportBox.textContent); alert('Laporan berhasil disalin.');}
+    catch(e){ alert('Salin laporan secara manual dari kotak teks.');}
+  });
+  backBtn.addEventListener('click',function(){
+    if(formPage) formPage.style.display='none';
+    if(villageMenu) villageMenu.style.display='block';
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+
+
+<script id="photo-ready-report-script">
+(function(){
+  const readyBtn = document.getElementById('sambang-photo-ready');
+  const photoInput = document.getElementById('sambang-photo');
+  const dateInput = document.getElementById('sambang-date');
+  const timeInput = document.getElementById('sambang-time');
+  const residentInput = document.getElementById('sambang-resident');
+  const reportBox = document.getElementById('sambang-report');
+  const copyBtn = document.getElementById('sambang-copy-report');
+
+  const dayNames = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  const places = {
+    'Umbul Limus':'Desa Umbul Limus, Kec. Punduh Pidada, Kab. Pesawaran',
+    'Pekon Ampai':'Desa Pekon Ampai, Kec. Marga Punduh, Kab. Pesawaran'
+  };
+
+  readyBtn.addEventListener('click', function(){
+    if(!photoInput.files || !photoInput.files[0]){
+      alert('Upload foto dari galeri terlebih dahulu.');
+      return;
+    }
+    const title = document.getElementById('selected-village-title').textContent || 'Desa Umbul Limus';
+    const village = title.replace(/^Desa\s*/,'').trim();
+    const dateParts = (dateInput.value || '2026-12-23').split('-').map(Number);
+    const d = new Date(dateParts[0],dateParts[1]-1,dateParts[2]);
+    const day = dayNames[d.getDay()];
+    const dateText = d.getDate()+' '+monthNames[d.getMonth()]+' '+d.getFullYear();
+    const time = timeInput.value || '00:00';
+    const resident = residentInput.value.trim() || '[Nama Warga]';
+    const report =
+      '*Assalamu\'alaikum Wr. Wb.*\n\n'+
+      'Mohon izin Komandan melaporkan kegiatan.\n\n'+
+      '*Briptu Agus Sub\'ardi.*\n'+
+      '(Bhabinkamtibmas)\nPolsek Padang Cermin\nPolres Pesawaran\nPolda Lampung\n\n'+
+      '*Waktu dan Tempat :*\n'+
+      'Hari : '+day+'\nTanggal : '+dateText+'\nWaktu : '+time+' WIB\n'+
+      'Tempat : '+(places[village] || village)+'\n\n'+
+      '*Kegiatan :*\n'+
+      'Melaksanakan kegiatan patroli dan sambang ke warga desa binaan Sdr. '+resident+
+      ' dalam rangka bersilaturahmi serta menyampaikan pesan kamtibmas agar bersama-sama menjaga keamanan dan ketertiban lingkungan.\n\n'+
+      'Demikian Komandan kegiatan untuk dilaporkan.\n\nDokumentasi Terlampir.\n\n'+
+      '*Wassalamu\'alaikum Wr. Wb.*';
+    reportBox.textContent = report;
+    reportBox.style.display = 'block';
+    copyBtn.style.display = 'block';
+    reportBox.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
+
+
+<script id="navigation-bugfix-script">
+(function(){
+  function showOnly(id){
+    ['wayang-home','bhabin-activity-menu','sambang-warga-desa','existing-app','sambang-warga-form'].forEach(function(screen){
+      var el=document.getElementById(screen);
+      if(el) el.style.display = screen===id ? (screen==='wayang-home'?'flex':'block') : 'none';
+    });
+    window.scrollTo(0,0);
+  }
+
+  document.addEventListener('click',function(ev){
+    var activity=ev.target.closest('[data-activity]');
+    if(activity && activity.getAttribute('data-activity')==='Sambang Warga'){
+      ev.preventDefault();
+      showOnly('sambang-warga-desa');
+      return;
+    }
+
+    var village=ev.target.closest('[data-desa]');
+    if(village){
+      ev.preventDefault();
+      var selected=village.getAttribute('data-desa');
+      var title=document.getElementById('selected-village-title');
+      if(title) title.textContent='Desa '+selected;
+      var form=document.getElementById('sambang-warga-form');
+      if(form){
+        form.style.display='block';
+        ['sambang-date','sambang-time','sambang-resident','sambang-photo'].forEach(function(id){
+          var field=document.getElementById(id);
+          if(field && id!=='sambang-photo') field.value = field.defaultValue || field.value;
+        });
+      }
+      showOnly('sambang-warga-form');
+      return;
+    }
+
+    var bhabin=ev.target.closest('#btn-bhabinkamtibmas');
+    if(bhabin){ ev.preventDefault(); showOnly('bhabin-activity-menu'); return; }
+
+    var backVillage=ev.target.closest('#sambang-desa-back');
+    if(backVillage){ ev.preventDefault(); showOnly('bhabin-activity-menu'); return; }
+
+    var backForm=ev.target.closest('#sambang-form-back');
+    if(backForm){ ev.preventDefault(); showOnly('sambang-warga-desa'); return; }
+
+    var backActivity=ev.target.closest('#activity-menu-back');
+    if(backActivity){ ev.preventDefault(); showOnly('wayang-home'); return; }
+  },true);
+})();
+</script>
+
+
+<script id="photo-review-and-gender-script">
+(function(){
+  const photoInput=document.getElementById('sambang-photo');
+  if(!photoInput) return;
+
+  let previewImg=document.getElementById('sambang-photo-preview');
+  if(!previewImg){
+    previewImg=document.createElement('img');
+    previewImg.id='sambang-photo-preview';
+    previewImg.alt='Pratinjau foto timestamp';
+    previewImg.style.cssText='display:none;width:100%;height:auto;max-height:65vh;object-fit:contain;border-radius:12px;margin-top:12px;cursor:pointer';
+    photoInput.parentElement.appendChild(previewImg);
+  }
+
+  let modal=document.getElementById('photo-review-modal');
+  if(!modal){
+    modal=document.createElement('div');modal.id='photo-review-modal';
+    modal.innerHTML='<div class="review-panel"><h3 style="margin:0 0 10px">Review Foto Timestamp</h3><img id="review-photo-large" alt="Review foto"><button type="button" id="review-back-btn">⬅ KEMBALI KE EDIT FOTO</button></div>';
+    document.body.appendChild(modal);
+  }
+
+  photoInput.addEventListener('change',function(){
+    const file=this.files && this.files[0]; if(!file)return;
+    const url=URL.createObjectURL(file);
+    previewImg.src=url;previewImg.style.display='block';
+    previewImg.title='Tap untuk review foto';
+  });
+  previewImg.addEventListener('click',function(){
+    const large=document.getElementById('review-photo-large');
+    large.src=previewImg.src;modal.style.display='flex';
+  });
+  document.getElementById('review-back-btn').addEventListener('click',function(){modal.style.display='none';});
+
+  // Report honorific: female names get Sdri.; others default to Sdr.
+  const readyBtn=document.getElementById('sambang-photo-ready');
+  if(readyBtn){
+    readyBtn.addEventListener('click',function(){
+      setTimeout(function(){
+        const report=document.getElementById('sambang-report');
+        const nameField=document.getElementById('sambang-resident');
+        if(!report || !nameField)return;
+        const name=nameField.value.trim();
+        const femaleNamePattern=/^(siti|nur|aisyah|ayesha|dewi|putri|wati|lisa|rina|sri|fitri|indah|rahma|intan|amelia|nisa|nadia|sarah|maya|yuni|ratna|tuti|ani|ana|irma|laila|farah|febri|melati|mawar|bunga|desi|dian|eka|fani|gina|hani|ika|julia|kartika|leni|mira|nina|ovi|poppy|rani|sinta|tika|ulfa|vivi|wulan|yuliana)(\\s|$)/i;
+        const honorific=femaleNamePattern.test(name)?'Sdri.':'Sdr.';
+        report.textContent=report.textContent.replace(/Sdr(i)?\\.\\s*/g,honorific+' ');
+      },50);
+    });
+  }
+})();
+</script>
+
+
+<script id="photo-preview-review-script">
+(function(){
+  const input=document.getElementById('sambang-photo');
+  const dateInput=document.getElementById('sambang-date');
+  const timeInput=document.getElementById('sambang-time');
+  if(!input) return;
+  let originalUrl='', stampedUrl='';
+  let previewWrap=document.getElementById('sambang-photo-preview-wrap');
+  if(!previewWrap){
+    previewWrap=document.createElement('div');
+    previewWrap.id='sambang-photo-preview-wrap';
+    previewWrap.innerHTML='<div class="preview-title">Preview foto dengan timestamp</div><img id="sambang-stamped-preview" alt="Preview timestamp"><button type="button" class="preview-review-btn" id="sambang-review-photo">🔍 TAP UNTUK REVIEW FOTO</button>';
+    input.closest('label, .upload-area, .photo-upload-box, div')?.insertAdjacentElement('afterend',previewWrap);
+  }
+  let review=document.getElementById('sambang-review-screen');
+  if(!review){
+    review=document.createElement('div');review.id='sambang-review-screen';
+    review.innerHTML='<div class="review-card"><img id="sambang-review-image" alt="Review foto timestamp"><button type="button" id="sambang-return-form">← KEMBALI KE EDIT FOTO</button></div>';
+    document.body.appendChild(review);
+  }
+  function makeStamp(){
+    if(!originalUrl)return;
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+      canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;ctx.drawImage(img,0,0);
+      const scale=Math.max(canvas.width,canvas.height)/1536;
+      const pad=canvas.width*.025, timeSize=canvas.width*.065, small=canvas.width*.028;
+      const date=(dateInput?.value||'2026-12-23').split('-');
+      const d=new Date(+date[0],+date[1]-1,+date[2]);
+      const days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+      const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const dateText=d.getDate()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+      const time=(timeInput?.value||'00:00').replace('.',':');
+      const village=(document.getElementById('selected-village-title')?.textContent||'Desa Umbul Limus').replace('Desa ','');
+      const location=village==='Pekon Ampai'?'Pekon Ampai, Kecamatan Marga Punduh, Kabupaten Pesawaran, Lampung 35453':'Jalan Dirt Road, Umbul Limus, Kecamatan Punduh Pidada, Kabupaten Pesawaran, Lampung 35453';
+      const x=pad,y=canvas.height-pad;
+      ctx.textBaseline='bottom';ctx.fillStyle='rgba(0,0,0,.35)';
+      const lines=[location];
+      ctx.font=(small*1.05)+'px Arial';
+      let maxW=canvas.width-pad*2, wrapped=[];
+      lines.forEach(line=>{let words=line.split(' '),cur='';words.forEach(w=>{let test=cur?cur+' '+w:w;if(ctx.measureText(test).width>maxW&&cur){wrapped.push(cur);cur=w;}else cur=test;});if(cur)wrapped.push(cur);});
+      ctx.fillStyle='white';ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=4*scale;ctx.shadowOffsetY=2*scale;
+      ctx.font='300 '+timeSize+'px Arial';ctx.fillText(time,x,y- small*(wrapped.length+2));
+      let timeW=ctx.measureText(time).width;ctx.fillStyle='#f5c542';ctx.fillRect(x+timeW+pad*.35,y-timeSize*1.15-small*(wrapped.length+2),Math.max(4*scale,canvas.width*.004),timeSize*1.25);
+      ctx.fillStyle='white';ctx.font=small+'px Arial';ctx.textBaseline='top';ctx.fillText(dateText,x+timeW+pad*.7,y-timeSize*1.05-small*(wrapped.length+2));
+      ctx.font=small+'px Arial';ctx.fillText(days[d.getDay()],x+timeW+pad*.7,y-timeSize*1.05-small*(wrapped.length+1));
+      let yy=y-small*wrapped.length;
+      wrapped.reverse().forEach(line=>{ctx.fillText(line,x,yy);yy-=small*1.18;});
+      ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      stampedUrl=canvas.toDataURL('image/jpeg',.94);
+      document.getElementById('sambang-stamped-preview').src=stampedUrl;
+      document.getElementById('sambang-review-image').src=stampedUrl;
+      previewWrap.style.display='block';
+    };
+    img.src=originalUrl;
+  }
+  input.addEventListener('change',function(){if(input.files&&input.files[0]){originalUrl=URL.createObjectURL(input.files[0]);makeStamp();}});
+  dateInput?.addEventListener('change',makeStamp);timeInput?.addEventListener('change',makeStamp);
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#sambang-review-photo')){review.style.display='block';}
+    if(e.target.closest('#sambang-return-form')){review.style.display='none';previewWrap.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+  // Make save-photo use the stamped preview data URL, not the unprocessed original.
+  const save=document.getElementById('sambang-save-photo');
+  if(save)save.addEventListener('click',function(e){
+    if(!stampedUrl){alert('Pilih foto terlebih dahulu.');return;}
+    e.preventDefault();const a=document.createElement('a');a.href=stampedUrl;a.download='Foto_Sambang_Timestamp.jpg';a.click();
+  },true);
+  // Adjust honorific automatically by common Indonesian feminine name cues, with operator override.
+  const ready=document.getElementById('sambang-photo-ready');
+  if(ready)ready.addEventListener('click',function(){
+    setTimeout(function(){
+      const report=document.getElementById('sambang-report');
+      const name=(document.getElementById('sambang-resident')?.value||'').trim();
+      const feminine=/^(siti|nur|dewi|ayu|putri|fitri|wati|lina|rina|sri|indah|ika|yuni|irma|tuti|lia|melati|aisyah|annisa|ilham?)/i.test(name);
+      if(report&&name)report.textContent=report.textContent.replace('Sdr. '+name,(feminine?'Sdri. ':'Sdr. ')+name);
+    },50);
+  });
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+<style id="timemark-style">
+.stamp{position:absolute;inset:0;color:#fff;font-family:Arial,sans-serif;pointer-events:none;text-shadow:0 1px 3px #333}
+.timemark-brand{position:absolute;top:2%;right:2%;text-align:right;text-shadow:0 1px 3px #333}
+.timemark-brand div{font-size:clamp(18px,3vw,34px);font-weight:bold}
+.timemark-brand span{color:#ffbf24}
+.timemark-brand small{font-size:clamp(10px,1.5vw,18px)}
+.timemark-verified{position:absolute;right:1%;top:20%;writing-mode:vertical-rl;font-size:clamp(10px,1.5vw,18px)}
+.timemark-info{position:absolute;left:1.5%;bottom:2.5%;width:68%;display:flex;flex-direction:column;gap:10px}
+.timemark-clock{display:inline-flex;align-self:flex-start;background:rgba(255,255,255,.94);border-radius:7px;padding:4px 12px;color:#064b9d;font-size:clamp(30px,5vw,60px);font-weight:bold;line-height:1.1;text-shadow:none}
+.timemark-address{border-left:5px solid #f4c32a;padding-left:12px}
+.timemark-date{font-size:clamp(17px,2.8vw,34px);font-weight:bold;margin-bottom:8px}
+.timemark-location{font-size:clamp(15px,2.5vw,30px);line-height:1.3}
+.timemark-footer{font-size:clamp(12px,2vw,24px);display:flex;align-items:center;gap:8px}
+@media(max-width:600px){.timemark-info{width:84%;gap:7px}.timemark-address{border-left-width:3px;padding-left:8px}.timemark-date{margin-bottom:5px}}
+</style>
