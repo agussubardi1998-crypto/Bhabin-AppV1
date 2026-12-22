@@ -28,44 +28,7 @@ textarea{width:100%;min-height:360px;border:1px solid #ccd7e2;border-radius:12px
 footer{text-align:center;color:#728196;font-size:12px;padding:20px}
 </style>
 
-<style id="wayang-home-style">
-#wayang-home {
-  min-height: 100vh;
-  width: 100%;
-  box-sizing: border-box;
-  background: #090909;
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 20px;
-  text-align: center;
-}
-#wayang-home img {
-  display: block;
-  width: min(82vw, 430px);
-  max-height: 68vh;
-  object-fit: contain;
-  margin: 0 auto 28px;
-  background: #fff;
-  border-radius: 8px;
-}
-#wayang-home button {
-  width: min(86vw, 420px);
-  padding: 18px 20px;
-  border: 0;
-  border-radius: 14px;
-  background: #155c42;
-  color: white;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: .5px;
-  cursor: pointer;
-}
-#wayang-home button:active { transform: scale(.98); }
-#wayang-home button:focus-visible { outline: 3px solid #f4c329; outline-offset: 4px; }
-</style>
+<style id="wayang-home-style">#wayang-home{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;width:100%;box-sizing:border-box;background:radial-gradient(ellipse at 50% 60%,#1464bd 0%,#073b85 40%,#061b45 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center;font-family:system-ui,Arial,sans-serif}#wayang-home:before{content:"";position:absolute;z-index:-1;top:-16%;left:-24%;width:115%;height:34%;background:linear-gradient(120deg,#ffdf38,#f4a900 50%,#ffd72e);transform:rotate(-13deg);border-radius:0 0 48% 22%;box-shadow:0 10px 35px #ffc40040}#wayang-home:after{content:"";position:absolute;z-index:-1;bottom:-13%;right:-20%;width:125%;height:29%;background:linear-gradient(130deg,#ffd72e,#f5b400 55%,#ffe44d);transform:rotate(-13deg);border-radius:50% 0 0 0;box-shadow:0 -8px 30px #ffcf2240}#wayang-home .splash-content{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center}#wayang-home .crest{width:118px;height:118px;margin-bottom:22px;filter:drop-shadow(0 8px 14px #00152e88)}#wayang-home .splash-title{font-size:clamp(30px,8vw,44px);font-weight:900;letter-spacing:-1px;line-height:1.05;text-shadow:0 4px 12px #001a45;margin:0}#wayang-home .splash-sub{font-size:14px;letter-spacing:2.5px;line-height:1.8;color:#e9f3ff;margin:18px 0 0;font-weight:650}#wayang-home .gold-line{width:80px;height:4px;border-radius:4px;background:#ffd32a;margin:16px auto 0}#wayang-home .village-art{position:absolute;bottom:8%;left:0;width:100%;height:23%;opacity:.18;z-index:-1}#wayang-home button{width:min(90vw,460px);margin-top:clamp(65px,13vh,110px);padding:23px 20px;border:2px solid #ffe46a;border-radius:60px;background:linear-gradient(180deg,#ffe53b,#ffc400);color:#07316d;font-size:clamp(19px,5vw,25px);font-weight:850;letter-spacing:.5px;cursor:pointer;box-shadow:0 10px 0 #b98200,0 18px 32px #001b4a70;display:flex;align-items:center;justify-content:center;gap:14px}#wayang-home button .officer{font-size:30px}#wayang-home button .arrow{font-size:30px;margin-left:5px}#wayang-home button:active{transform:translateY(5px);box-shadow:0 5px 0 #b98200,0 10px 20px #001b4a60}#wayang-home button:focus-visible{outline:3px solid #fff;outline-offset:5px}</style>
 
 
 <style id="bhabin-activity-menu-style">
@@ -441,9 +404,7 @@ footer{color:#7b9082}
 </head>
 <body>
 
-<div id="wayang-home">
-  <button type="button" id="btn-bhabinkamtibmas">BHABINKAMTIBMAS</button>
-</div>
+<div id="wayang-home"><div class="splash-content"><svg class="crest" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#082f6b" stroke="#ffcf24" stroke-width="5"/><path d="M60 17 72 39 97 42 79 60 84 85 60 73 36 85 41 60 23 42 48 39Z" fill="#ffd52c" stroke="#fff0a0" stroke-width="2"/><path d="M43 49h34v29H43z" fill="#fff2b0" stroke="#ffcf24" stroke-width="3"/><path d="M50 43h20v7H50zM55 35h10v8H55zM47 58h26M47 66h26" stroke="#082f6b" stroke-width="4"/><path d="M27 89Q60 105 93 89" fill="none" stroke="#ffcf24" stroke-width="5" stroke-linecap="round"/></svg><h1 class="splash-title">BHABINKAMTIBMAS</h1><p class="splash-sub">APLIKASI PELAYANAN &amp; ADMINISTRASI<br/>BINAAN MASYARAKAT</p><div class="gold-line"></div></div><svg class="village-art" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 70 50 38 90 70 140 25 190 70 245 35 300 70 350 20 400 70V120H0Z" fill="#071a3e"/><g fill="#06152e"><path d="M20 90V65L55 40 90 65V90Z M115 100V70L150 45 185 70V100Z M230 95V65L265 42 300 65V95Z M320 100V65L355 38 390 65V100Z"/></g><g stroke="#ffd42c" stroke-width="2" fill="none"><path d="M35 75h12v15H35zM62 75h12v15H62zM130 80h12v15h-12zM158 80h12v15h-12zM245 75h12v15h-12zM272 75h12v15h-12zM340 75h12v15h-12zM367 75h12v15h-12z"/></g></svg><button type="button" id="btn-bhabinkamtibmas"><span class="officer">♟</span><span>BHABINKAMTIBMAS</span><span class="arrow">›</span></button></div>
 
 
 <section id="bhabin-activity-menu">
